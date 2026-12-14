@@ -1,0 +1,601 @@
+{% extends "base.html" %}
+
+{% block title %}Feed | LinkedIn Style{% endblock %}
+
+{% block content %}
+<style>
+    /* LinkedIn theme overrides */
+    :root {
+        --li-bg: #f3f2ef;
+        --li-white: #ffffff;
+        --li-text-primary: rgba(0,0,0,0.9);
+        --li-text-secondary: rgba(0,0,0,0.6);
+        --li-blue: #0a66c2;
+        --li-border: #e0dfdc;
+        --li-hover: #ebebeb;
+    }
+
+    body {
+        background-color: var(--li-bg) !important;
+        color: var(--li-text-primary) !important;
+        font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Fira Sans', Ubuntu, Oxygen, 'Oxygen Sans', Cantarell, 'Droid Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Lucida Grande', Helvetica, Arial, sans-serif !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Hide cyberpunk elements and base layout headers/footers */
+    .c-overlay, .scan-line, .background-grid, .visual-effects-layer, .main-header, .main-footer {
+        display: none !important;
+    }
+
+    .content-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        background: var(--li-bg) !important;
+        min-height: 100vh;
+    }
+
+    /* LinkedIn Navbar */
+    .li-navbar {
+        background-color: var(--li-white);
+        border-bottom: 1px solid var(--li-border);
+        height: 52px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+    }
+
+    .li-nav-content {
+        width: 100%;
+        max-width: 1128px;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+    }
+
+    .li-logo {
+        color: var(--li-blue);
+        font-weight: 800;
+        font-size: 34px;
+        text-decoration: none;
+        line-height: 1;
+        margin-right: 8px;
+        display: flex;
+        align-items: center;
+    }
+
+    .li-search {
+        background-color: #eef3f8;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        height: 34px;
+        flex-grow: 1;
+        max-width: 280px;
+    }
+
+    .li-search input {
+        background: transparent;
+        border: none;
+        outline: none;
+        font-size: 14px;
+        margin-left: 8px;
+        width: 100%;
+        color: var(--li-text-primary);
+    }
+
+    .li-nav-links {
+        display: flex;
+        margin-left: auto;
+        height: 100%;
+    }
+
+    .li-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--li-text-secondary);
+        text-decoration: none;
+        min-width: 80px;
+        height: 100%;
+        font-size: 12px;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+    }
+
+    .li-nav-item:hover {
+        color: var(--li-text-primary);
+    }
+
+    .li-nav-item.active {
+        color: var(--li-text-primary);
+        border-bottom-color: var(--li-text-primary);
+    }
+
+    .li-nav-icon {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    /* Main Layout */
+    .li-main-container {
+        max-width: 1128px;
+        margin: 72px auto 20px;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 225px 1fr 300px;
+        gap: 24px;
+    }
+
+    .li-card {
+        background: var(--li-white);
+        border-radius: 8px;
+        border: 1px solid var(--li-border);
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+
+    /* Profile Sidebar */
+    .li-profile-card {
+        position: relative;
+    }
+    
+    .li-banner {
+        height: 56px;
+        background: url('{{ url_for("static", filename="img/linkedin_banner.png") }}') center/cover;
+    }
+
+    .li-avatar-container {
+        display: flex;
+        justify-content: center;
+        margin-top: -38px;
+    }
+
+    .li-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        border: 2px solid var(--li-white);
+        background: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--li-text-secondary);
+    }
+
+    .li-profile-info {
+        text-align: center;
+        padding: 16px 12px;
+        border-bottom: 1px solid var(--li-border);
+    }
+
+    .li-profile-name {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+        color: var(--li-text-primary);
+    }
+
+    .li-profile-headline {
+        font-size: 12px;
+        color: var(--li-text-secondary);
+        margin: 4px 0 0;
+    }
+
+    .li-profile-stats {
+        padding: 12px 0;
+    }
+
+    .li-stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--li-text-secondary);
+        cursor: pointer;
+    }
+
+    .li-stat-row:hover {
+        background-color: var(--li-hover);
+    }
+
+    .li-stat-value {
+        color: var(--li-blue);
+    }
+
+    /* Feed Post Creator */
+    .li-post-creator {
+        padding: 12px 16px;
+    }
+
+    .li-creator-top {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .li-creator-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        font-weight: 600;
+    }
+
+    .li-creator-input {
+        flex-grow: 1;
+        border: 1px solid var(--li-border);
+        border-radius: 35px;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        color: var(--li-text-secondary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .li-creator-input:hover {
+        background: var(--li-hover);
+    }
+
+    .li-creator-actions {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 8px;
+    }
+
+    .li-action-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 8px;
+        border-radius: 4px;
+        color: var(--li-text-secondary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .li-action-btn:hover {
+        background: var(--li-hover);
+    }
+
+    /* Feed Post */
+    .li-post {
+        padding: 12px 16px 0;
+    }
+
+    .li-post-header {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .li-post-meta {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .li-post-author {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--li-text-primary);
+        margin: 0;
+    }
+
+    .li-post-subtitle {
+        font-size: 12px;
+        color: var(--li-text-secondary);
+        margin: 0;
+    }
+
+    .li-post-content {
+        font-size: 14px;
+        color: var(--li-text-primary);
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+
+    .li-post-img {
+        width: calc(100% + 32px);
+        margin-left: -16px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .li-post-stats {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--li-border);
+        font-size: 12px;
+        color: var(--li-text-secondary);
+    }
+
+    .li-post-actions {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+    }
+
+    .li-post-action {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 0;
+        color: var(--li-text-secondary);
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .li-post-action:hover {
+        background: var(--li-hover);
+    }
+
+    /* Right Sidebar */
+    .li-news-card {
+        padding: 16px;
+    }
+
+    .li-news-header {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0 0 16px 0;
+        color: var(--li-text-primary);
+    }
+
+    .li-news-item {
+        margin-bottom: 16px;
+        cursor: pointer;
+    }
+
+    .li-news-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--li-text-primary);
+        margin: 0 0 4px 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .li-news-title::before {
+        content: "•";
+        color: var(--li-text-secondary);
+    }
+
+    .li-news-meta {
+        font-size: 12px;
+        color: var(--li-text-secondary);
+        margin: 0 0 0 16px;
+    }
+
+    @media (max-width: 992px) {
+        .li-main-container {
+            grid-template-columns: 225px 1fr;
+        }
+        .li-right-sidebar {
+            display: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .li-main-container {
+            grid-template-columns: 1fr;
+        }
+        .li-left-sidebar {
+            display: none;
+        }
+    }
+</style>
+
+<!-- Custom LinkedIn Navbar -->
+<nav class="li-navbar">
+    <div class="li-nav-content">
+        <a href="#" class="li-logo">in</a>
+        <div class="li-search">
+            <span>🔍</span>
+            <input type="text" placeholder="Search">
+        </div>
+        <div class="li-nav-links">
+            <a href="#" class="li-nav-item active">
+                <span class="li-nav-icon">🏠</span>
+                Home
+            </a>
+            <a href="#" class="li-nav-item">
+                <span class="li-nav-icon">👥</span>
+                My Network
+            </a>
+            <a href="#" class="li-nav-item">
+                <span class="li-nav-icon">💼</span>
+                Jobs
+            </a>
+            <a href="#" class="li-nav-item">
+                <span class="li-nav-icon">💬</span>
+                Messaging
+            </a>
+            <a href="#" class="li-nav-item">
+                <span class="li-nav-icon">🔔</span>
+                Notifications
+            </a>
+            <a href="/" class="li-nav-item" style="border-left: 1px solid var(--li-border); margin-left: 12px; padding-left: 12px;">
+                <span class="li-nav-icon">👤</span>
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="li-main-container">
+    
+    <!-- Left Sidebar -->
+    <aside class="li-left-sidebar">
+        <div class="li-card li-profile-card">
+            <div class="li-banner"></div>
+            <div class="li-avatar-container">
+                <div class="li-avatar">
+                    <img src="https://ui-avatars.com/api/?name={{ username }}&background=e0e0e0&color=666&size=72" style="border-radius:50%; width:100%; height:100%;">
+                </div>
+            </div>
+            <div class="li-profile-info">
+                <h2 class="li-profile-name">Welcome, {{ username }}</h2>
+                <p class="li-profile-headline">Software Engineer at TechCorp | Innovating the Future</p>
+            </div>
+            <div class="li-profile-stats">
+                <div class="li-stat-row">
+                    <span>Profile viewers</span>
+                    <span class="li-stat-value">42</span>
+                </div>
+                <div class="li-stat-row">
+                    <span>Connections</span>
+                    <span class="li-stat-value">500+</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Feed -->
+    <main class="li-feed">
+        <!-- Post Creator -->
+        <div class="li-card li-post-creator">
+            <div class="li-creator-top">
+                <div class="li-creator-avatar">
+                    <img src="https://ui-avatars.com/api/?name={{ username }}&background=e0e0e0&color=666&size=48" style="border-radius:50%; width:100%; height:100%;">
+                </div>
+                <div class="li-creator-input">
+                    Start a post
+                </div>
+            </div>
+            <div class="li-creator-actions">
+                <div class="li-action-btn" style="color: #378fe9;">
+                    <span>🖼️</span> Media
+                </div>
+                <div class="li-action-btn" style="color: #c37d16;">
+                    <span>📅</span> Event
+                </div>
+                <div class="li-action-btn" style="color: #e16745;">
+                    <span>📝</span> Write article
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider line -->
+        <div style="display: flex; align-items: center; margin: 16px 0;">
+            <hr style="flex-grow: 1; border: none; border-top: 1px solid var(--li-border);">
+            <span style="font-size: 12px; color: var(--li-text-secondary); margin: 0 8px;">Sort by: <strong>Top</strong></span>
+        </div>
+
+        <!-- Post 1 -->
+        <div class="li-card li-post">
+            <div class="li-post-header">
+                <div class="li-creator-avatar"><img src="https://i.pravatar.cc/150?img=11" style="border-radius:50%; width:100%; height:100%;"></div>
+                <div class="li-post-meta">
+                    <p class="li-post-author">Alex Johnson</p>
+                    <p class="li-post-subtitle">Senior AI Researcher | Ex-Google</p>
+                    <p class="li-post-subtitle" style="font-size: 10px;">2h • 🌐</p>
+                </div>
+            </div>
+            <div class="li-post-content">
+                Excited to announce that I've just published a new paper on advanced multimodal biometric fusion! We achieved state-of-the-art results on the latest benchmarks. Check out the link below! 🚀 #AI #Biometrics #MachineLearning
+            </div>
+            <div style="margin: 0 -16px 8px; border-top: 1px solid var(--li-border); border-bottom: 1px solid var(--li-border);">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" style="width:100%; display:block;" alt="Research Graph">
+            </div>
+            <div class="li-post-stats">
+                <span>👍 ❤️ 👏 1,245</span>
+                <span>84 comments • 32 reposts</span>
+            </div>
+            <div class="li-post-actions">
+                <div class="li-post-action">👍 Like</div>
+                <div class="li-post-action">💬 Comment</div>
+                <div class="li-post-action">🔁 Repost</div>
+                <div class="li-post-action">✈️ Send</div>
+            </div>
+        </div>
+
+        <!-- Post 2 -->
+        <div class="li-card li-post">
+            <div class="li-post-header">
+                <div class="li-creator-avatar"><img src="https://i.pravatar.cc/150?img=5" style="border-radius:50%; width:100%; height:100%;"></div>
+                <div class="li-post-meta">
+                    <p class="li-post-author">Sarah Williams</p>
+                    <p class="li-post-subtitle">Full Stack Developer | React | Python</p>
+                    <p class="li-post-subtitle" style="font-size: 10px;">5h • 🌐</p>
+                </div>
+            </div>
+            <div class="li-post-content">
+                Just finished migrating our entire frontend architecture to Next.js 14! The performance improvements are incredible. What's everyone else working on this week?
+            </div>
+            <div class="li-post-stats">
+                <span>👍 💡 342</span>
+                <span>45 comments</span>
+            </div>
+            <div class="li-post-actions">
+                <div class="li-post-action">👍 Like</div>
+                <div class="li-post-action">💬 Comment</div>
+                <div class="li-post-action">🔁 Repost</div>
+                <div class="li-post-action">✈️ Send</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="li-right-sidebar">
+        <div class="li-card li-news-card">
+            <h3 class="li-news-header">LinkedIn News</h3>
+            
+            <div class="li-news-item">
+                <p class="li-news-title">Tech hiring sees a rebound</p>
+                <p class="li-news-meta">Top news • 15,234 readers</p>
+            </div>
+            
+            <div class="li-news-item">
+                <p class="li-news-title">AI startups hitting record valuations</p>
+                <p class="li-news-meta">1d ago • 8,432 readers</p>
+            </div>
+            
+            <div class="li-news-item">
+                <p class="li-news-title">The future of remote work</p>
+                <p class="li-news-meta">12h ago • 5,112 readers</p>
+            </div>
+            
+            <div class="li-news-item">
+                <p class="li-news-title">New security standards for 2026</p>
+                <p class="li-news-meta">2d ago • 3,241 readers</p>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; align-items: center; gap: 4px; color: var(--li-text-secondary); font-size: 14px; font-weight: 600; cursor: pointer;">
+                Show more <span style="font-size:10px;">▼</span>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 12px; color: var(--li-text-secondary); padding: 16px;">
+            <p style="margin:4px 0;">About • Accessibility • Help Center</p>
+            <p style="margin:4px 0;">Privacy & Terms • Ad Choices</p>
+            <p style="margin:16px 0 0;">LinkedIn Corporation © 2026</p>
+        </div>
+    </aside>
+
+</div>
+{% endblock %}

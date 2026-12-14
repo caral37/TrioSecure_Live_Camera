@@ -1,0 +1,12 @@
+{
+  "model_type": "iris",
+  "arch": "MobileNetV2",
+  "num_classes": 2,
+  "classes": [
+    "Caral",
+    "iris_images"
+  ],
+  "input_size": 224,
+  "best_val_loss": 1.5679186115373038e-06,
+  "epochs_trained": 19
+}

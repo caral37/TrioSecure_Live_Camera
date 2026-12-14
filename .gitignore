@@ -1,0 +1,33 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment variables & secret keys
+.env
+security.key
+
+# Local databases & encoded biometric templates
+*.sqlite
+*.sqlite3
+*.db
+*.bin
+
+# Datasets (large local data)
+MobileNet_Live_Dataset/
+dataset/
+
+# Runtime camera captures & logs
+login.jpg
+register.jpg
+last_verif_capture.jpg
+*.log
+crash_log.txt
+system_events.log
+
+# IDE settings
+.idea/
+.vscode/

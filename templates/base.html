@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TrioSecure System{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="visual-effects-layer">
+        <div class="hex-grid"></div>
+        <div class="global-scan-bar"></div>
+        <div class="aura-blob aura-1"></div>
+        <div class="aura-blob aura-2"></div>
+        <!-- Tracers -->
+        <div class="tracer" style="top: 20%; animation: tracerFlow 5s linear infinite;"></div>
+        <div class="tracer" style="top: 50%; animation: tracerFlow 7s linear infinite 2s;"></div>
+        <div class="tracer-v" style="left: 30%; animation: tracerFlowVertical 6s linear infinite 1s;"></div>
+        <div class="tracer-v" style="left: 80%; animation: tracerFlowVertical 8s linear infinite 3s;"></div>
+        <!-- Particles -->
+        <div class="particle" style="left: 10%; bottom: -10px; animation-duration: 15s; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 30%; bottom: -10px; animation-duration: 18s; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 50%; bottom: -10px; animation-duration: 22s; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 70%; bottom: -10px; animation-duration: 14s; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 90%; bottom: -10px; animation-duration: 20s; animation-delay: 4s;"></div>
+    </div>
+    <div class="c-overlay"></div>
+    <div class="scan-line"></div>
+
+    <header class="main-header slide-up">
+        <div class="logo fade-in stagger-1 glitch-hover">
+            <span class="icon">🛡️</span> TRIO<span class="highlight">SECURE</span>
+        </div>
+        <div class="status-panel fade-in stagger-2">
+            <div class="status-item">
+                <span class="label">SYSTEM:</span>
+                <span class="value text-success">ONLINE</span>
+            </div>
+            <div class="status-item">
+                <span class="label">CAMERA:</span>
+                <span class="value" id="cam-status">CONNECTING...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper fade-in stagger-3">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 TRIOSECURE SYSTEMS. ALL RIGHTS RESERVED. // AUTHORIZED ACCESS ONLY</p>
+    </footer>
+
+    <div id="notification-area"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>

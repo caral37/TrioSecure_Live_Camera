@@ -1,0 +1,11 @@
+{
+  "model_type": "iris",
+  "arch": "BasicCNN",
+  "num_classes": 1,
+  "classes": [
+    "Caral"
+  ],
+  "input_size": 224,
+  "best_val_loss": 0.0,
+  "epochs_trained": 6
+}

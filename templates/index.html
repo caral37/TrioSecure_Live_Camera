@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Camera Panel -->
+    <div class="panel slide-up stagger-1">
+        <h2 class="panel-title">Live Surveillance Feed</h2>
+        <div class="video-container">
+            <video id="video" autoplay muted playsinline></video>
+            <div class="hud-overlay">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+            </div>
+            <div class="scanning-bar"></div>
+        </div>
+        <div class="controls inputs-area" style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="username-input" placeholder="ENTER PURPORTED IDENTITY (FOR REGISTRATION)"
+                class="tech-input">
+        </div>
+        <div class="controls">
+            <button class="btn" onclick="app.capture('register')">Initialize Identity</button>
+            <button class="btn btn-secondary" onclick="app.capture('login')">Verify Access</button>
+        </div>
+        <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+    </div>
+
+    <!-- Analysis Panel -->
+    <div class="panel slide-up stagger-2">
+        <h2 class="panel-title">Biometric Analysis</h2>
+        <div class="results-content">
+            <div id="result-display">WAITING FOR INPUT...</div>
+
+            <div class="metric-group">
+                <div class="flex justify-between mb-1">
+                    <span class="text-xs font-mono text-muted">MATCH CONFIDENCE</span>
+                    <span class="text-xs font-mono" id="score-val">0%</span>
+                </div>
+                <div class="score-meter">
+                    <div class="meter-fill" id="score-bar"></div>
+                </div>
+            </div>
+
+            <div class="explanation-box" id="explanation-text">
+                System awaiting biometric data for processing.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

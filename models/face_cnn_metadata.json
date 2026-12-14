@@ -1,0 +1,12 @@
+{
+  "model_type": "face",
+  "arch": "BasicCNN",
+  "num_classes": 2,
+  "classes": [
+    "Caral",
+    "face"
+  ],
+  "input_size": 224,
+  "best_val_loss": 3.929437790865553e-05,
+  "epochs_trained": 13
+}

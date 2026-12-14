@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Camera Panel -->
+    <div class="panel slide-up stagger-1 glass">
+        <h2 class="panel-title">AUTHENTICATION MODULE</h2>
+        <div class="video-container">
+            <video id="video" autoplay muted playsinline></video>
+            <div class="hud-overlay">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+            </div>
+            <div class="scanning-bar"></div>
+            <!-- Distance Guidance Overlay -->
+            <div class="guide-box" id="guide-box"></div>
+            <div id="distance-hint" class="distance-hint">ALIGN FACE IN OVAL</div>
+        </div>
+        <div class="controls">
+            <button class="btn btn-secondary" onclick="app.capture('login')">Verify Access</button>
+            <a href="/" class="btn"
+                style="text-align: center; text-decoration: none; border-color: var(--text-muted); color: var(--text-muted);">BACK</a>
+        </div>
+        <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+    </div>
+
+    <!-- Analysis Panel -->
+    <div class="panel slide-up stagger-2 glass">
+        <h2 class="panel-title">DECISION ENGINE</h2>
+        <div class="results-content">
+            <div id="result-display">WAITING FOR BIOMETRIC INPUT...</div>
+
+            <div class="metric-group">
+                <div class="flex justify-between mb-1">
+                    <span class="text-xs font-mono text-muted">BIOMETRIC MATCH CONFIDENCE</span>
+                    <span class="text-xs font-mono" id="score-val">0%</span>
+                </div>
+                <div class="score-meter">
+                    <div class="meter-fill" id="score-bar"></div>
+                </div>
+            </div>
+
+            <div class="metric-group" style="margin-top: 1rem;">
+                <span class="text-xs font-mono text-muted">ADVERSARIAL ANALYSIS (LLM)</span>
+                <div class="explanation-box" id="explanation-text" style="margin-top: 0.5rem;">
+                    System awaiting input for tri-verification.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

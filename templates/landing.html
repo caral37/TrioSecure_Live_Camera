@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-wrapper fadeIn">
+    <div class="hero-shield-container slide-up">
+        <img src="{{ url_for('static', filename='images/hero_core.png') }}" alt="TrioSecure Neural Core"
+            class="hero-shield">
+        <div class="bio-scan-line"></div>
+    </div>
+
+    <h1 class="hero-title fade-in stagger-1">TRIO<span style="color: var(--primary-color);">SECURE</span></h1>
+    <p class="hero-subtitle fade-in stagger-2">
+        Next-generation biometric intelligence. Combining multi-modal neural matching
+        with adversarial adversarial guard technology.
+    </p>
+
+    <div class="controls slide-up stagger-3"
+        style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem;">
+        <a href="/login_page" class="btn glitch-hover" style="min-width: 200px;">AUTHENTICATE</a>
+        <a href="/register_page" class="btn btn-secondary glitch-hover" style="min-width: 200px;">ENROLL IDENTITY</a>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="feature-grid">
+        <div class="feature-card slide-up stagger-1">
+            <span class="feature-icon">🧠</span>
+            <h3>Neural Matching</h3>
+            <p>Advanced deep learning models for high-precision face and iris identification with zero-shot
+                capabilities.</p>
+        </div>
+        <div class="feature-card slide-up stagger-2">
+            <span class="feature-icon">👁️</span>
+            <h3>Liveness Guard</h3>
+            <p>Proprietary tri-stage verification including Moiré analysis and bezel detection to defeat spoofing
+                attempts.</p>
+        </div>
+        <div class="feature-card slide-up stagger-3">
+            <span class="feature-icon">🛡️</span>
+            <h3>Privacy First</h3>
+            <p>On-device biometric template generation with military-grade encryption and secure identity management.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

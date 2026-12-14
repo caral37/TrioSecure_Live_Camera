@@ -1,0 +1,13 @@
+{
+  "model_type": "face",
+  "num_classes": 3,
+  "classes": [
+    "caral",
+    "images",
+    "labels"
+  ],
+  "arch": "MobileNetV2",
+  "input_size": 224,
+  "best_val_loss": 0.2614627462353383,
+  "epochs_trained": 19
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-grid" style="grid-template-columns: 1fr; max-width: 800px;">
+    <!-- Registration Panel -->
+    <div class="panel slide-up glass">
+        <h2 class="panel-title">ENROLLMENT MODULE (IMAGE ACQUISITION)</h2>
+        <div class="video-container" style="height: 400px;">
+            <video id="video" autoplay muted playsinline></video>
+            <div class="hud-overlay">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+            </div>
+            <div class="scanning-bar"></div>
+            <!-- Distance Guidance Overlay -->
+            <div class="guide-box" id="guide-box"></div>
+            <div id="distance-hint" class="distance-hint">ALIGN FACE IN OVAL</div>
+        </div>
+
+        <div class="controls inputs-area"
+            style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="username-input" placeholder="ENTER NEW IDENTITY NAME" class="tech-input">
+            <input type="email" id="email-input" placeholder="ENTER NOTIFICATION EMAIL" class="tech-input">
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="app.capture('register')">ENROLL IDENTITY</button>
+            <a href="/" class="btn"
+                style="text-align: center; text-decoration: none; border-color: var(--text-muted); color: var(--text-muted);">CANCEL</a>
+        </div>
+        <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+    </div>
+</div>
+{% endblock %}
