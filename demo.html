@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrioSecure — Live Camera Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="visual-effects-layer">
+        <div class="hex-grid"></div>
+        <div class="global-scan-bar"></div>
+        <div class="aura-blob aura-1"></div>
+        <div class="aura-blob aura-2"></div>
+        <div class="tracer" style="top: 20%; animation: tracerFlow 5s linear infinite;"></div>
+        <div class="tracer" style="top: 50%; animation: tracerFlow 7s linear infinite 2s;"></div>
+        <div class="tracer-v" style="left: 30%; animation: tracerFlowVertical 6s linear infinite 1s;"></div>
+        <div class="tracer-v" style="left: 80%; animation: tracerFlowVertical 8s linear infinite 3s;"></div>
+    </div>
+    <div class="c-overlay"></div>
+    <div class="scan-line"></div>
+
+    <header class="main-header slide-up">
+        <div class="logo fade-in stagger-1 glitch-hover">
+            <span class="icon">🛡️</span> TRIO<span class="highlight">SECURE</span>
+        </div>
+        <div class="status-panel fade-in stagger-2">
+            <div class="status-item">
+                <span class="label">MODE:</span>
+                <span class="value text-success">STATIC PREVIEW</span>
+            </div>
+            <div class="status-item">
+                <span class="label">CAMERA:</span>
+                <span class="value" id="cam-status">CONNECTING...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper fade-in stagger-3">
+        <div class="dashboard-grid">
+            <div class="panel slide-up stagger-1 glass">
+                <h2 class="panel-title">LIVE CAMERA HUD PREVIEW</h2>
+                <div class="video-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <div class="hud-overlay">
+                        <div class="hud-corner tl"></div>
+                        <div class="hud-corner tr"></div>
+                        <div class="hud-corner bl"></div>
+                        <div class="hud-corner br"></div>
+                    </div>
+                    <div class="scanning-bar"></div>
+                    <div class="guide-box" id="guide-box"></div>
+                    <div id="distance-hint" class="distance-hint">ALIGN FACE IN OVAL</div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" id="capture-btn">CAPTURE FRAME PREVIEW</button>
+                    <a href="index.html" class="btn"
+                        style="text-align: center; text-decoration: none; border-color: var(--text-muted); color: var(--text-muted);">BACK</a>
+                </div>
+                <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+            </div>
+
+            <div class="panel slide-up stagger-2 glass">
+                <h2 class="panel-title">DEPLOYMENT STATUS</h2>
+                <div class="results-content">
+                    <div id="result-display">STATIC GITHUB PAGES MODE</div>
+
+                    <div class="metric-group">
+                        <div class="flex justify-between mb-1">
+                            <span class="text-xs font-mono text-muted">CAMERA STREAM STATUS</span>
+                            <span class="text-xs font-mono" id="score-val">READY</span>
+                        </div>
+                        <div class="score-meter">
+                            <div class="meter-fill" id="score-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-group" style="margin-top: 1rem;">
+                        <span class="text-xs font-mono text-muted">SYSTEM NOTE</span>
+                        <div class="explanation-box" id="explanation-text" style="margin-top: 0.5rem;">
+                            Browser camera access works directly over HTTPS on GitHub Pages. Full PyTorch MobileNetV2,
+                            OpenCV Haar Cascade, and SQLite biometric matching require running <code>python app.py</code>
+                            locally or on a Python container host.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 TRIOSECURE SYSTEMS. ALL RIGHTS RESERVED. // STATIC SHOWCASE ON GITHUB PAGES</p>
+    </footer>
+
+    <div id="notification-area"></div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const camStatus = document.getElementById('cam-status');
+        const scoreVal = document.getElementById('score-val');
+        const scoreBar = document.getElementById('score-bar');
+        const resultDisplay = document.getElementById('result-display');
+        const explanationText = document.getElementById('explanation-text');
+        const captureBtn = document.getElementById('capture-btn');
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    video.srcObject = stream;
+                    camStatus.innerText = 'CONNECTED';
+                    camStatus.classList.add('text-success');
+                    scoreBar.style.width = '100%';
+                    scoreVal.innerText = 'ONLINE';
+                })
+                .catch(() => {
+                    camStatus.innerText = 'OFFLINE';
+                    camStatus.classList.add('text-danger');
+                    scoreVal.innerText = 'NO CAMERA';
+                });
+        } else {
+            camStatus.innerText = 'UNSUPPORTED';
+            scoreVal.innerText = 'UNSUPPORTED';
+        }
+
+        captureBtn.addEventListener('click', () => {
+            if (!video.videoWidth) {
+                resultDisplay.innerText = 'CAMERA NOT READY';
+                return;
+            }
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            resultDisplay.innerText = 'FRAME CAPTURED (' + canvas.width + 'x' + canvas.height + ')';
+            explanationText.innerText =
+                'Frame captured in browser (' + canvas.width + 'x' + canvas.height + '). ' +
+                'Run "python app.py" locally to submit frames to /login and /register for neural face & iris verification.';
+        });
+    </script>
+</body>
+
+</html>
