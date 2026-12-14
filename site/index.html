@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrioSecure System — Biometric Authentication</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="visual-effects-layer">
+        <div class="hex-grid"></div>
+        <div class="global-scan-bar"></div>
+        <div class="aura-blob aura-1"></div>
+        <div class="aura-blob aura-2"></div>
+        <div class="tracer" style="top: 20%; animation: tracerFlow 5s linear infinite;"></div>
+        <div class="tracer" style="top: 50%; animation: tracerFlow 7s linear infinite 2s;"></div>
+        <div class="tracer-v" style="left: 30%; animation: tracerFlowVertical 6s linear infinite 1s;"></div>
+        <div class="tracer-v" style="left: 80%; animation: tracerFlowVertical 8s linear infinite 3s;"></div>
+        <div class="particle" style="left: 10%; bottom: -10px; animation-duration: 15s; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 30%; bottom: -10px; animation-duration: 18s; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 50%; bottom: -10px; animation-duration: 22s; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 70%; bottom: -10px; animation-duration: 14s; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 90%; bottom: -10px; animation-duration: 20s; animation-delay: 4s;"></div>
+    </div>
+    <div class="c-overlay"></div>
+    <div class="scan-line"></div>
+
+    <header class="main-header slide-up">
+        <div class="logo fade-in stagger-1 glitch-hover">
+            <span class="icon">🛡️</span> TRIO<span class="highlight">SECURE</span>
+        </div>
+        <div class="status-panel fade-in stagger-2">
+            <div class="status-item">
+                <span class="label">HOSTING:</span>
+                <span class="value text-success">GITHUB PAGES</span>
+            </div>
+            <div class="status-item">
+                <span class="label">BACKEND:</span>
+                <span class="value" style="color: var(--secondary-color);">LOCAL FLASK</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper fade-in stagger-3">
+        <section class="hero-wrapper fadeIn">
+            <div class="hero-shield-container slide-up">
+                <img src="static/images/hero_core.png" alt="TrioSecure Neural Core" class="hero-shield">
+                <div class="bio-scan-line"></div>
+            </div>
+
+            <h1 class="hero-title fade-in stagger-1">TRIO<span style="color: var(--primary-color);">SECURE</span></h1>
+            <p class="hero-subtitle fade-in stagger-2">
+                Next-generation multimodal biometric intelligence. Combining MobileNetV2 face and iris matching
+                with liveness guard technology and encrypted local identity storage.
+            </p>
+
+            <div class="controls slide-up stagger-3"
+                style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-top: 2rem;">
+                <a href="demo.html" class="btn glitch-hover" style="min-width: 220px; text-decoration: none;">LIVE CAMERA PREVIEW</a>
+                <a href="https://github.com/caral37/TrioSecure_Live_Camera" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary glitch-hover" style="min-width: 220px; text-decoration: none;">VIEW ON GITHUB</a>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card slide-up stagger-1">
+                    <span class="feature-icon">🧠</span>
+                    <h3>Neural Matching</h3>
+                    <p>MobileNetV2 transfer-learning models for high-precision face and iris identification.</p>
+                </div>
+                <div class="feature-card slide-up stagger-2">
+                    <span class="feature-icon">👁️</span>
+                    <h3>Liveness Guard</h3>
+                    <p>Tri-stage verification including Moiré analysis and anti-spoofing checks.</p>
+                </div>
+                <div class="feature-card slide-up stagger-3">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Privacy First</h3>
+                    <p>On-device biometric template generation with Fernet encryption and local SQLite storage.</p>
+                </div>
+            </div>
+
+            <div class="panel glass slide-up stagger-3" style="max-width: 820px; width: 100%; margin: 2.5rem auto 0; text-align: left;">
+                <h2 class="panel-title">RUN FULL BIOMETRIC BACKEND LOCALLY</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6;">
+                    GitHub Pages serves this static frontend showcase and browser webcam HUD preview.
+                    To run real PyTorch/OpenCV inference, enrollment, and authentication endpoints, launch the Flask server locally:
+                </p>
+                <pre style="background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(0, 240, 255, 0.25); padding: 1rem; border-radius: 6px; overflow-x: auto; font-family: 'Share Tech Mono', monospace; color: #c8f7ff; font-size: 0.9rem; line-height: 1.6;">git clone https://github.com/caral37/TrioSecure_Live_Camera.git
+cd TrioSecure_Live_Camera
+pip install -r requirements.txt
+python app.py</pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 TRIOSECURE SYSTEMS. ALL RIGHTS RESERVED. // STATIC SHOWCASE ON GITHUB PAGES</p>
+    </footer>
+</body>
+
+</html>
